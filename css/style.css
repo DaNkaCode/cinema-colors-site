@@ -1,0 +1,270 @@
+@import url('../fonts/Montserrat/stylesheet.css');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: cn-montserrat, sans-serif;
+}
+
+html {
+    font-size: 25px;
+}
+
+h1 {
+    font-size: 10rem;
+    line-height: 10rem;
+    font-weight: 900;
+}
+
+h2 {
+    font-size: 5rem;
+    line-height: 5rem;
+}
+
+h3 {
+    font-size: 3rem;
+    line-height: 3rem;
+}
+
+.container {
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 80dvh;
+
+    padding-inline: 20px;
+
+    position: relative;
+}
+
+.header__logo {
+
+    width: 100%;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    &:hover {
+        .logo--top {
+            transform: translateY(-2.5rem);
+        }
+
+        .logo--bottom {
+            transform: translateY(2.5rem);
+        }
+    }
+}
+
+.logo {
+    width: 100%;
+    height: 5rem;
+    overflow: hidden;
+
+    transition: transform 0.3s ease-in-out;
+
+    background-color: white;
+
+    text-align: center;
+}
+
+.logo--top {
+    color: rgba(242, 102, 203, 1);
+}
+
+.logo--bottom {
+    color: rgba(106, 50, 226, 1);
+
+    & p {
+        position: relative;
+        top: -5rem;
+    }
+}
+
+.header__text {
+    width: 100%;
+    padding: 15px;
+
+    text-align: center;
+
+    color: white;
+    background-color: black;
+}
+
+.logo--bottom p {
+    font-size: 10rem;
+    line-height: 10rem;
+    font-weight: 900;
+}
+
+.title {}
+
+.hall {
+    width: 100%;
+    height: 80dvh;
+    margin: 50px 0;
+    padding: 0 20px;
+}
+
+.hall__carousel {
+    display: flex;
+    justify-content: space-between;
+
+    width: 100%;
+
+    & .hall__img {
+        position: relative;
+
+        flex: 1;
+        height: 432px;
+
+        transition: flex-grow 0.3s ease-in-out;
+
+        &:hover {
+            flex-grow: 3;
+        }
+
+        &::after {
+            width: 100%;
+            height: 100%;
+
+            content: '';
+
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        & img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &:first-of-type::after {
+            background: linear-gradient(0deg, rgba(230, 120, 18, 0.49), rgba(230, 120, 18, 0.49));
+        }
+
+        &:nth-of-type(2)::after {
+            background: linear-gradient(0deg, rgba(39, 177, 221, 0.54), rgba(39, 177, 221, 0.54));
+        }
+
+        &:nth-of-type(3)::after {
+            background: linear-gradient(0deg, rgba(69, 187, 131, 0.24), rgba(69, 187, 131, 0.24));
+        }
+
+        &:nth-of-type(4)::after {
+            background: linear-gradient(0deg, rgba(69, 104, 228, 0.53), rgba(69, 104, 228, 0.53));
+        }
+
+        &:last-of-type::after {
+            background: linear-gradient(0deg, rgba(238, 184, 45, 0.59), rgba(238, 184, 45, 0.59));
+        }
+    }
+}
+
+.main {
+    margin-bottom: 150px;
+}
+
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    position: relative;
+
+    width: 330px;
+    height: 479px;
+
+    overflow: hidden;
+
+    transition: transform .3s ease-in-out;
+
+    &:hover {
+        transform: scale(0.9);
+
+        .card__menu {
+            transform: translateY(0);
+        }
+    }
+
+
+}
+
+.card__menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transform: translateY(100%);
+
+    width: 100%;
+    height: 338px;
+
+    z-index: 10;
+
+    background-color: rgba(28, 27, 27, 0.8);
+
+    backdrop-filter: blur(3px);
+    transition: transform .3s ease-in-out;
+
+    & p {
+        color: #47B198;
+
+        & span {
+            color: white;
+        }
+    }
+
+    & h3 {
+        color: white;
+
+        font-size: 25pt;
+        text-align: center;
+    }
+
+    & a {
+        color: #47B198;
+        text-decoration: none;
+    }
+}
+
+.card__button {
+    width: 274px;
+    height: 63px;
+
+    background-color: #47B198;
+
+    color: white;
+
+    font-size: 25px;
+}
+
+
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 50dvh;
+
+    background-color: #2E292A;
+    color: white;
+}
